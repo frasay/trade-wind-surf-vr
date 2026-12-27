@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Trade Wind — SURF VR | Golden-Morning Hawaiian Bay WebXR Surf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tw-linen: #f7efe0;
+      --tw-sand: #ecdcb9;
+      --tw-gold: #f0b951;
+      --tw-coral: #df5b38;
+      --tw-jade: #0e6f6a;
+      --tw-deep: #093b3a;
+      --tw-night: #062525;
+      --tw-ink: #17302e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--tw-deep);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--tw-linen);
+      -webkit-font-smoothing: antialiased;
+    }
+    canvas { display: block; }
+
+    /* Sunlit golden-morning veil over live WebGL Hawaiian bay */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 20;
+      background:
+        radial-gradient(ellipse 84% 55% at 50% 14%, rgba(240, 185, 81, 0.28), transparent 62%),
+        radial-gradient(ellipse 96% 82% at 50% 100%, rgba(14, 111, 106, 0.56), rgba(6, 37, 37, 0.80));
+      backdrop-filter: blur(7px) saturate(1.14);
+      -webkit-backdrop-filter: blur(7px) saturate(1.14);
+    }
+    #overlay.hidden { display: none; }
+
+    /* Vintage 1960s/70s South Pacific Travel Poster Outer Linen Mat */
+    .poster-frame {
+      position: relative;
+      max-width: 676px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #faf3e4 0%, #efe2c6 100%);
+      box-shadow:
+        0 34px 86px rgba(4, 22, 22, 0.66),
+        0 0 42px rgba(240, 185, 81, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Inner Tropical Travel Poster Print */
+    .poster-inner {
+      position: relative;
+      text-align: center;
+      padding: 24px 28px 22px;
+      border-radius: 9px;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(240, 185, 81, 0.26), transparent 65%),
+        linear-gradient(180deg, #0c5855 0%, #094140 52%, #062b2c 100%);
+      border: 2px solid var(--tw-gold);
+      box-shadow: inset 0 0 0 4px rgba(247, 239, 224, 0.10);
+      overflow: hidden;
+    }
+
+    /* Subtle diagonal golden sunbeams behind the travel poster art */
+    .poster-rays {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+      z-index: 1;
+    }
+    .poster-rays svg { width: 100%; height: 100%; display: block; }
+
+    .poster-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Vintage South Pacific Air-Mail / Compass Crest */
+    .crest-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .crest-svg {
+      width: min(290px, 76%);
+      height: 44px;
+      margin-bottom: 4px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--tw-sand);
+    }
+    .eyebrow .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--tw-coral);
+    }
+
+    /* Bold Vintage Travel-Poster TRADE WIND Display Title */
+    .title-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0 12px;
+    }
+
+    h1.title-tw {
+      font-family: 'Bebas Neue', 'Impact', sans-serif;
+      font-weight: 400;
+      font-size: clamp(46px, 8.6vw, 76px);
+      line-height: 0.94;
+      letter-spacing: 0.11em;
+      padding-left: 0.11em;
+      text-transform: uppercase;
+      max-width: 100%;
+      background: linear-gradient(
+        180deg,
+        #fffdf7 0%,
+        #fae8bf 46%,
+        #f0b951 82%,
+        #e29636 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 3px 0 rgba(223, 91, 56, 0.92))
+        drop-shadow(0 9px 22px rgba(4, 22, 22, 0.56));
+      user-select: none;
+    }
+
+    .poster-rule {
+      width: min(360px, 84%);
+      height: 2px;
+      margin: 8px 0 12px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--tw-gold) 22%,
+        var(--tw-linen) 50%,
+        var(--tw-gold) 78%,
+        transparent 100%
+      );
+      opacity: 0.82;
+    }
+
+    /* Cutting-edge 1980s SURF VR chrome sub-logo */
+    .logo-80s {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(12, 74, 72, 0.96) 0%, rgba(5, 32, 33, 0.98) 100%);
+      border: 1.5px solid rgba(240, 185, 81, 0.72);
+      box-shadow:
+        0 0 22px rgba(240, 185, 81, 0.22),
+        0 6px 16px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 250, 236, 0.30);
+    }
+    .logo-80s .bars { display: flex; flex-direction: column; gap: 2.5px; width: 24px; }
+    .logo-80s .bars i { display: block; height: 2px; border-radius: 2px; }
+    .logo-80s .bars i:nth-child(1) { background: linear-gradient(90deg, transparent, var(--tw-gold)); }
+    .logo-80s .bars i:nth-child(2) { background: linear-gradient(90deg, transparent, var(--tw-linen)); width: 82%; align-self: flex-end; }
+    .logo-80s .bars i:nth-child(3) { background: linear-gradient(90deg, transparent, var(--tw-coral)); width: 64%; align-self: flex-end; }
+    .logo-80s .bars.right i:nth-child(1) { background: linear-gradient(90deg, var(--tw-gold), transparent); }
+    .logo-80s .bars.right i:nth-child(2) { background: linear-gradient(90deg, var(--tw-linen), transparent); align-self: flex-start; }
+    .logo-80s .bars.right i:nth-child(3) { background: linear-gradient(90deg, var(--tw-coral), transparent); align-self: flex-start; }
+
+    .logo-80s span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.48em;
+      padding-left: 0.48em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #fbe8b8 54%, #f0b951 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.tagline {
+      max-width: 505px;
+      margin: 0 auto 12px;
+      font-size: 13.8px;
+      line-height: 1.54;
+      color: rgba(247, 239, 224, 0.88);
+    }
+
+    .vr-status {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--tw-gold);
+      margin-bottom: 13px;
+      min-height: 18px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 430px;
+      margin: 0 auto 13px;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #f4c668 0%, #e69d3c 55%, #df5b38 100%);
+      color: #0b2625;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 14.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1.5px solid rgba(255, 252, 240, 0.62);
+      border-radius: 10px;
+      padding: 15px 22px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(223, 91, 56, 0.34);
+      transition: transform 0.13s ease, filter 0.13s ease;
+    }
+    button.primary:hover:not(:disabled) { transform: translateY(-1.5px); filter: brightness(1.06); }
+    button.primary:disabled { opacity: 0.42; filter: saturate(0.45); cursor: not-allowed; box-shadow: none; }
+
+    button.secondary {
+      background: rgba(247, 239, 224, 0.10);
+      color: var(--tw-linen);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+      border: 1.5px solid rgba(240, 185, 81, 0.42);
+      border-radius: 10px;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: background 0.13s ease, border-color 0.13s ease;
+    }
+    button.secondary:hover { background: rgba(240, 185, 81, 0.22); border-color: var(--tw-gold); }
+
+    .audio-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(14, 111, 106, 0.42);
+      color: var(--tw-linen);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(240, 185, 81, 0.44);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background 0.13s ease, border-color 0.13s ease;
+    }
+    .pill-btn::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tw-gold);
+      box-shadow: 0 0 8px rgba(240, 185, 81, 0.85);
+    }
+    .pill-btn.is-off {
+      color: rgba(247, 239, 224, 0.50);
+      border-color: rgba(247, 239, 224, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .pill-btn.is-off::before { background: rgba(247, 239, 224, 0.28); box-shadow: none; }
+    .pill-btn:hover { border-color: var(--tw-coral); }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(240, 185, 81, 0.26);
+      text-align: left;
+    }
+    .ctrl-col h3 {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--tw-gold);
+      margin-bottom: 4px;
+    }
+    .ctrl-col p {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: rgba(247, 239, 224, 0.82);
+    }
+    .key-strip {
+      margin-top: 10px;
+      font-size: 11px;
+      color: rgba(247, 239, 224, 0.62);
+    }
+    .key-strip code {
+      display: inline-block;
+      padding: 1px 5px;
+      margin: 0 2px;
+      border-radius: 4px;
+      background: rgba(240, 185, 81, 0.14);
+      border: 1px solid rgba(240, 185, 81, 0.30);
+      color: var(--tw-linen);
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 560px) {
+      .poster-frame { padding: 8px; }
+      .poster-inner { padding: 20px 16px 18px; }
+      .controls-grid { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+    }
+
+    #floating-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      display: none;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      z-index: 15;
+    }
+    #floating-bar.visible { display: flex; }
+    .mini-btn {
+      background: rgba(9, 59, 58, 0.86);
+      color: var(--tw-linen);
+      font-family: 'Inter', sans-serif;
+      border: 1px solid rgba(240, 185, 81, 0.44);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .mini-btn:hover { background: rgba(14, 111, 106, 0.86); border-color: var(--tw-gold); }
+
+    #touch-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 16;
+      user-select: none;
+      touch-action: none;
+    }
+    #touch-controls.visible { display: flex; }
+    #carve-pad {
+      position: relative;
+      width: min(320px, 84vw);
+      height: 58px;
+      background: rgba(9, 59, 58, 0.88);
+      border: 1.5px solid rgba(240, 185, 81, 0.65);
+      border-radius: 30px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--tw-linen);
+    }
+    #carve-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tw-gold), var(--tw-coral));
+      border: 2.5px solid var(--tw-linen);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <div class="poster-frame">
+      <div class="poster-inner">
+        <!-- Vintage travel-poster sunlit morning rays & swell lines -->
+        <div class="poster-rays" aria-hidden="true">
+          <svg viewBox="0 0 680 560" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g stroke="#f0b951" stroke-width="1.1" stroke-opacity="0.32">
+              <line x1="340" y1="0" x2="40" y2="320" />
+              <line x1="340" y1="0" x2="180" y2="380" />
+              <line x1="340" y1="0" x2="340" y2="410" />
+              <line x1="340" y1="0" x2="500" y2="380" />
+              <line x1="340" y1="0" x2="640" y2="320" />
+            </g>
+            <g stroke="#f7efe0" stroke-width="1.2" stroke-opacity="0.24">
+              <path d="M-20 438 C140 410, 280 462, 440 432 C550 412, 620 442, 700 424" />
+              <path d="M-20 468 C140 440, 280 492, 440 462 C550 442, 620 472, 700 454" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="poster-content">
+          <div class="crest-wrap">
+            <!-- Vintage South Pacific Sunburst & Compass-Rose Crest -->
+            <svg class="crest-svg" viewBox="0 0 290 44" fill="none" aria-hidden="true">
+              <line x1="12" y1="24" x2="108" y2="24" stroke="#f0b951" stroke-width="1.2" stroke-opacity="0.7" />
+              <line x1="182" y1="24" x2="278" y2="24" stroke="#f0b951" stroke-width="1.2" stroke-opacity="0.7" />
+              <!-- Sunburst arc -->
+              <path d="M122 24 A23 23 0 0 1 168 24" fill="rgba(240, 185, 81, 0.25)" stroke="#f0b951" stroke-width="1.4" />
+              <!-- Compass star -->
+              <path d="M145 4 L148.5 19.5 L164 24 L148.5 28.5 L145 42 L141.5 28.5 L126 24 L141.5 19.5 Z" fill="#f0b951" stroke="#093b3a" stroke-width="1" />
+              <circle cx="145" cy="24" r="3.2" fill="#df5b38" />
+              <!-- Stylized palm fronds flanking crest -->
+              <path d="M104 24 C98 15, 88 12, 78 15 M104 24 C95 20, 84 20, 74 25" stroke="#f7efe0" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.78" />
+              <path d="M186 24 C192 15, 202 12, 212 15 M186 24 C195 20, 206 20, 216 25" stroke="#f7efe0" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.78" />
+            </svg>
+            <div class="eyebrow">
+              <span>Garden Island · Golden Morning</span>
+              <span class="dot"></span>
+              <span>7'6" Vintage Mini Mal</span>
+            </div>
+          </div>
+
+          <div class="title-stage">
+            <h1 class="title-tw">TRADE WIND</h1>
+            <div class="poster-rule" aria-hidden="true"></div>
+            <div class="logo-80s">
+              <div class="bars"><i></i><i></i><i></i></div>
+              <span>SURF VR</span>
+              <div class="bars right"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <p class="tagline">
+            Catch endless golden-morning Hanalei corduroy across a sunlit jade bay on a 7'6" vintage 2+1 Mini Mal, with singing slack-key &amp; pedal steel on the breeze.
+          </p>
+
+          <div id="vr-status" class="vr-status">Checking WebXR headset support…</div>
+
+          <div class="actions">
+            <button id="btn-enter-vr" class="primary" disabled>Enter VR</button>
+            <button id="btn-desktop" class="secondary">Play on Desktop / Tablet</button>
+          </div>
+
+          <div class="audio-pills">
+            <button id="btn-intro-song" class="pill-btn" type="button">Song: ON</button>
+            <button id="btn-intro-sound" class="pill-btn" type="button">Sound: ON</button>
+          </div>
+
+          <div class="controls-grid">
+            <div class="ctrl-col">
+              <h3>Flow &amp; Carve</h3>
+              <p>Tilt arms rail-to-rail to glide &amp; sweep your 7'6" Mini Mal along the 242m bay wall.</p>
+            </div>
+            <div class="ctrl-col">
+              <h3>Stall &amp; Trim</h3>
+              <p>Left Trigger stalls tail to wait for the pocket. Right Trigger trims for effortless glide.</p>
+            </div>
+            <div class="ctrl-col">
+              <h3>Lineup &amp; Menu</h3>
+              <p>A / X resets out back. Left Stick opens Settings (Swell, Direction, Song).</p>
+            </div>
+          </div>
+
+          <div class="key-strip">
+            Desktop: <code>A/D</code> carve · <code>S/W</code> stall/trim · <code>1</code> swell · <code>J</code> song · <code>N</code> sound · <code>R</code> reset · <code>M</code> menu
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="floating-bar">
+    <button id="btn-reenter-vr" class="mini-btn" style="display:none;">Enter VR</button>
+    <button id="btn-wave" class="mini-btn">Swell: Hanalei Lines (2.4m)</button>
+    <button id="btn-song" class="mini-btn">Song: ON</button>
+    <button id="btn-sound" class="mini-btn">Sound: ON</button>
+    <button id="btn-lineup" class="mini-btn">Out Back (R)</button>
+    <button id="btn-menu" class="mini-btn">Settings (M)</button>
+  </div>
+
+  <div id="touch-controls">
+    <div id="carve-pad">
+      <span>◀ CARVE LEFT</span>
+      <span>CARVE RIGHT ▶</span>
+      <div id="carve-knob"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
