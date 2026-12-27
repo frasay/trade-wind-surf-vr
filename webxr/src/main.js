@@ -65,6 +65,13 @@ supBoard.onWipedOut = (reason = 'wave') => {
 supBoard.onReset = () => {
   boardHud.showToast('OUT BACK — EARLY GLIDE ON THE 7\'6" MINI MAL', 2.2);
 };
+supBoard.onBuoyBounce = (impactSpeed = 4.0) => {
+  const strength = Math.min(1.0, Math.max(0.75, impactSpeed / 6.0));
+  xrRig.pulseBothHaptics(strength, 175);
+  if (coastalAudio.triggerBuoyThud) coastalAudio.triggerBuoyThud(strength);
+  else coastalAudio.triggerSplash(0.90);
+  boardHud.showToast('THUD! BOUNCED OFF THE CHANNEL BUOY', 1.6);
+};
 
 boardHud.showToast('TRADE WIND · 7\'6" MINI MAL · FLOWING BAY CORDUROY', 4.0);
 
