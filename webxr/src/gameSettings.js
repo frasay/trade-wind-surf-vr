@@ -1,3 +1,5 @@
+import { BOARD_QUIVER, getBoardSpec } from './boardQuiver.js';
+
 // Shared settings, golden-morning trade-wind corduroy presets (1.6m-4.0m), and flowing glide telemetry.
 
 export const WAVE_PRESETS = [
@@ -37,6 +39,8 @@ export class GameSettings {
     this.nextWaveEta = 0.0;
     this.isVrActive = false;
 
+    this.defaultBoardId = 'minimal-76';
+    this.selectedBoardId = this.defaultBoardId;
     this._listeners = new Set();
   }
 
@@ -118,5 +122,22 @@ export class GameSettings {
     this.recordTubeFinished();
     this.currentRideTime = 0.0;
     this.currentRideDistance = 0.0;
+  }
+
+  getBoardSpec() {
+    return getBoardSpec(this.selectedBoardId || this.defaultBoardId);
+  }
+
+  setBoardById(boardId) {
+    if (!boardId || boardId === this.selectedBoardId) return;
+    this.selectedBoardId = boardId;
+    this._emitChange();
+  }
+
+  cycleBoard(dir = 1) {
+    const idx = BOARD_QUIVER.findIndex((b) => b.id === this.selectedBoardId);
+    const next = ((idx + dir) % BOARD_QUIVER.length + BOARD_QUIVER.length) % BOARD_QUIVER.length;
+    this.selectedBoardId = BOARD_QUIVER[next].id;
+    this._emitChange();
   }
 }
