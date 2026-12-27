@@ -6,343 +6,304 @@
   <title>Trade Wind — SURF VR | Golden-Morning Hawaiian Bay WebXR Surf</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@1,9..144,100,1,900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600;800&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --tw-linen: #f7efe0;
-      --tw-sand: #ecdcb9;
-      --tw-gold: #f0b951;
-      --tw-coral: #df5b38;
-      --tw-jade: #0e6f6a;
-      --tw-deep: #093b3a;
-      --tw-night: #062525;
-      --tw-ink: #17302e;
+      --cream: #f4e7ce;
+      --stock: #faf1de;
+      --ink: #1f1510;
+      --umber: #5a4638;
+      --kelp: #3b6e4c;
+      --break-primary: #1d7366;
+      --break-secondary: #2c8a7b;
+      --break-kelp: #3b6e4c;
+      --break-sun: #f4c14e;
+      --break-sky: #f3dca4;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--tw-deep);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: var(--tw-linen);
+      background: #1b2a2e;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
     canvas { display: block; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Sunlit golden-morning veil over live WebGL Hawaiian bay */
+    /* Warm translucent sunlit veil over the live 3D WebGL ocean */
     #overlay {
       position: fixed;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 20;
       background:
-        radial-gradient(ellipse 84% 55% at 50% 14%, rgba(240, 185, 81, 0.28), transparent 62%),
-        radial-gradient(ellipse 96% 82% at 50% 100%, rgba(14, 111, 106, 0.56), rgba(6, 37, 37, 0.80));
-      backdrop-filter: blur(7px) saturate(1.14);
-      -webkit-backdrop-filter: blur(7px) saturate(1.14);
+        radial-gradient(ellipse 85% 60% at 50% 18%, rgba(232, 163, 23, 0.22), transparent 65%),
+        rgba(31, 21, 16, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      overflow-y: auto;
     }
     #overlay.hidden { display: none; }
 
-    /* Vintage 1960s/70s South Pacific Travel Poster Outer Linen Mat */
-    .poster-frame {
-      position: relative;
-      max-width: 676px;
+    /* 1970s Sun-Funk Surf-Film Vinyl Sleeve Jacket */
+    .vinyl-jacket {
       width: 100%;
-      padding: 11px;
+      max-width: 648px;
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
       border-radius: 16px;
-      background: linear-gradient(180deg, #faf3e4 0%, #efe2c6 100%);
-      box-shadow:
-        0 34px 86px rgba(4, 22, 22, 0.66),
-        0 0 42px rgba(240, 185, 81, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    /* Inner Tropical Travel Poster Print */
-    .poster-inner {
-      position: relative;
-      text-align: center;
-      padding: 24px 28px 22px;
-      border-radius: 9px;
-      background:
-        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(240, 185, 81, 0.26), transparent 65%),
-        linear-gradient(180deg, #0c5855 0%, #094140 52%, #062b2c 100%);
-      border: 2px solid var(--tw-gold);
-      box-shadow: inset 0 0 0 4px rgba(247, 239, 224, 0.10);
+      box-shadow: 8px 8px 0 var(--ink);
       overflow: hidden;
+      text-align: center;
     }
 
-    /* Subtle diagonal golden sunbeams behind the travel poster art */
-    .poster-rays {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.24;
-      z-index: 1;
-    }
-    .poster-rays svg { width: 100%; height: 100%; display: block; }
-
-    .poster-content {
+    /* Bold 70s Anime Cel-Art Sun & 3-Layer Wave Ribbons Banner */
+    .cel-banner {
       position: relative;
-      z-index: 2;
+      height: 146px;
+      border-bottom: 2.5px solid var(--ink);
+      overflow: hidden;
+      background: var(--break-sky);
     }
-
-    /* Vintage South Pacific Air-Mail / Compass Crest */
-    .crest-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-    .crest-svg {
-      width: min(290px, 76%);
-      height: 44px;
-      margin-bottom: 4px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--tw-sand);
-    }
-    .eyebrow .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--tw-coral);
-    }
-
-    /* Bold Vintage Travel-Poster TRADE WIND Display Title */
-    .title-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 4px 0 12px;
-    }
-
-    h1.title-tw {
-      font-family: 'Bebas Neue', 'Impact', sans-serif;
-      font-weight: 400;
-      font-size: clamp(46px, 8.6vw, 76px);
-      line-height: 0.94;
-      letter-spacing: 0.11em;
-      padding-left: 0.11em;
+    .cel-banner svg { width: 100%; height: 100%; display: block; }
+    .sleeve-edition {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: var(--stock);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .sleeve-board {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--ink);
+      color: var(--break-sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .jacket-body {
+      padding: 16px 24px 18px;
+    }
+
+    /* Groovy 1970s Swash Serif Title (Flat Pigment + Espresso Outline + Hard Print Shadow) */
+    h1.groovy-title {
+      font-family: "Fraunces", "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 900;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-size: clamp(38px, 7.6vw, 66px);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
       max-width: 100%;
-      background: linear-gradient(
-        180deg,
-        #fffdf7 0%,
-        #fae8bf 46%,
-        #f0b951 82%,
-        #e29636 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter:
-        drop-shadow(0 3px 0 rgba(223, 91, 56, 0.92))
-        drop-shadow(0 9px 22px rgba(4, 22, 22, 0.56));
+      color: var(--break-sun);
+      -webkit-text-stroke: 2.2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 3px 3px 0 var(--break-primary), 6px 6px 0 var(--ink);
+      margin-bottom: 9px;
       user-select: none;
     }
 
-    .poster-rule {
-      width: min(360px, 84%);
-      height: 2px;
-      margin: 8px 0 12px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        var(--tw-gold) 22%,
-        var(--tw-linen) 50%,
-        var(--tw-gold) 78%,
-        transparent 100%
-      );
-      opacity: 0.82;
-    }
-
-    /* Cutting-edge 1980s SURF VR chrome sub-logo */
-    .logo-80s {
+    /* Retro SURF VR Vinyl Label Stamp */
+    .surf-vr-stamp {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      padding: 6px 22px;
+      gap: 12px;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(12, 74, 72, 0.96) 0%, rgba(5, 32, 33, 0.98) 100%);
-      border: 1.5px solid rgba(240, 185, 81, 0.72);
-      box-shadow:
-        0 0 22px rgba(240, 185, 81, 0.22),
-        0 6px 16px rgba(0, 0, 0, 0.38),
-        inset 0 1px 0 rgba(255, 250, 236, 0.30);
+      padding: 4px 17px;
+      margin-bottom: 10px;
     }
-    .logo-80s .bars { display: flex; flex-direction: column; gap: 2.5px; width: 24px; }
-    .logo-80s .bars i { display: block; height: 2px; border-radius: 2px; }
-    .logo-80s .bars i:nth-child(1) { background: linear-gradient(90deg, transparent, var(--tw-gold)); }
-    .logo-80s .bars i:nth-child(2) { background: linear-gradient(90deg, transparent, var(--tw-linen)); width: 82%; align-self: flex-end; }
-    .logo-80s .bars i:nth-child(3) { background: linear-gradient(90deg, transparent, var(--tw-coral)); width: 64%; align-self: flex-end; }
-    .logo-80s .bars.right i:nth-child(1) { background: linear-gradient(90deg, var(--tw-gold), transparent); }
-    .logo-80s .bars.right i:nth-child(2) { background: linear-gradient(90deg, var(--tw-linen), transparent); align-self: flex-start; }
-    .logo-80s .bars.right i:nth-child(3) { background: linear-gradient(90deg, var(--tw-coral), transparent); align-self: flex-start; }
-
-    .logo-80s span {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.48em;
-      padding-left: 0.48em;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 0%, #fbe8b8 54%, #f0b951 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .stripes { display: flex; gap: 3px; }
+    .stripes i {
+      display: block;
+      width: 6px;
+      height: 10px;
+      border-radius: 2px;
+      transform: skewX(-16deg);
+    }
+    .surf-vr-stamp span {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
     }
 
     p.tagline {
-      max-width: 505px;
-      margin: 0 auto 12px;
-      font-size: 13.8px;
-      line-height: 1.54;
-      color: rgba(247, 239, 224, 0.88);
+      max-width: 500px;
+      margin: 0 auto 10px;
+      font-size: 13.4px;
+      line-height: 1.48;
+      color: #3a2d24;
     }
 
     .vr-status {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--tw-gold);
-      margin-bottom: 13px;
-      min-height: 18px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--break-primary);
+      margin-bottom: 11px;
+      min-height: 17px;
     }
 
     .actions {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      max-width: 430px;
-      margin: 0 auto 13px;
+      gap: 9px;
+      max-width: 410px;
+      margin: 0 auto 12px;
+    }
+    button.primary, button.secondary {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.13s var(--ease), box-shadow 0.13s var(--ease);
     }
     button.primary {
-      background: linear-gradient(135deg, #f4c668 0%, #e69d3c 55%, #df5b38 100%);
-      color: #0b2625;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 14.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border: 1.5px solid rgba(255, 252, 240, 0.62);
-      border-radius: 10px;
-      padding: 15px 22px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(223, 91, 56, 0.34);
-      transition: transform 0.13s ease, filter 0.13s ease;
+      background: var(--break-primary);
+      color: var(--stock);
     }
-    button.primary:hover:not(:disabled) { transform: translateY(-1.5px); filter: brightness(1.06); }
-    button.primary:disabled { opacity: 0.42; filter: saturate(0.45); cursor: not-allowed; box-shadow: none; }
-
     button.secondary {
-      background: rgba(247, 239, 224, 0.10);
-      color: var(--tw-linen);
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 13.5px;
-      letter-spacing: 0.04em;
-      border: 1.5px solid rgba(240, 185, 81, 0.42);
-      border-radius: 10px;
-      padding: 12px 18px;
-      cursor: pointer;
-      transition: background 0.13s ease, border-color 0.13s ease;
+      background: var(--stock);
+      color: var(--ink);
     }
-    button.secondary:hover { background: rgba(240, 185, 81, 0.22); border-color: var(--tw-gold); }
+    button.primary:hover:not(:disabled), button.secondary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    button.primary:active:not(:disabled), button.secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    button.primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
 
     .audio-pills {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
     .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(14, 111, 106, 0.42);
-      color: var(--tw-linen);
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border: 1px solid rgba(240, 185, 81, 0.44);
+      background: var(--stock);
+      color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 13px;
+      box-shadow: 2px 2px 0 var(--ink);
       cursor: pointer;
-      transition: background 0.13s ease, border-color 0.13s ease;
+      transition: transform 0.12s var(--ease);
     }
     .pill-btn::before {
-      content: '';
-      width: 7px;
-      height: 7px;
+      content: "";
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--tw-gold);
-      box-shadow: 0 0 8px rgba(240, 185, 81, 0.85);
+      background: var(--kelp);
+      border: 1.5px solid var(--ink);
     }
-    .pill-btn.is-off {
-      color: rgba(247, 239, 224, 0.50);
-      border-color: rgba(247, 239, 224, 0.18);
-      background: rgba(255, 255, 255, 0.04);
-    }
-    .pill-btn.is-off::before { background: rgba(247, 239, 224, 0.28); box-shadow: none; }
-    .pill-btn:hover { border-color: var(--tw-coral); }
+    .pill-btn.is-off { opacity: 0.52; }
+    .pill-btn.is-off::before { background: transparent; }
+    .pill-btn:hover { transform: translate(-1px, -1px); }
 
     .controls-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      padding-top: 13px;
-      border-top: 1px solid rgba(240, 185, 81, 0.26);
+      padding-top: 12px;
+      border-top: 2px dashed rgba(31, 21, 16, 0.28);
       text-align: left;
     }
     .ctrl-col h3 {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--tw-gold);
-      margin-bottom: 4px;
+      color: var(--break-primary);
+      margin-bottom: 3px;
     }
     .ctrl-col p {
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: rgba(247, 239, 224, 0.82);
+      font-size: 11.2px;
+      line-height: 1.42;
+      color: var(--umber);
     }
     .key-strip {
-      margin-top: 10px;
-      font-size: 11px;
-      color: rgba(247, 239, 224, 0.62);
+      margin-top: 9px;
+      font-size: 10.5px;
+      color: var(--umber);
     }
     .key-strip code {
       display: inline-block;
       padding: 1px 5px;
       margin: 0 2px;
       border-radius: 4px;
-      background: rgba(240, 185, 81, 0.14);
-      border: 1px solid rgba(240, 185, 81, 0.30);
-      color: var(--tw-linen);
-      font-family: ui-monospace, Menlo, monospace;
-      font-size: 10.5px;
+      background: var(--stock);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
     }
+
+    @keyframes celFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .cel-float { animation: celFloat 6.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .cel-float { animation: none; } }
 
     @media (max-width: 560px) {
-      .poster-frame { padding: 8px; }
-      .poster-inner { padding: 20px 16px 18px; }
-      .controls-grid { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+      .cel-banner { height: 116px; }
+      .jacket-body { padding: 14px 16px 16px; }
+      .controls-grid { grid-template-columns: 1fr; text-align: center; gap: 8px; }
     }
 
+    /* Matching 70s Sun-Funk Floating Desktop Controls */
     #floating-bar {
       position: fixed;
       top: 14px;
@@ -355,20 +316,25 @@
     }
     #floating-bar.visible { display: flex; }
     .mini-btn {
-      background: rgba(9, 59, 58, 0.86);
-      color: var(--tw-linen);
-      font-family: 'Inter', sans-serif;
-      border: 1px solid rgba(240, 185, 81, 0.44);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 3px 3px 0 var(--ink);
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.12s var(--ease), background 0.12s ease;
     }
-    .mini-btn:hover { background: rgba(14, 111, 106, 0.86); border-color: var(--tw-gold); }
+    .mini-btn:hover {
+      background: var(--break-sun);
+      transform: translate(-1px, -1px);
+    }
 
+    /* Matching 70s Sun-Funk Touch Carve Pad */
     #touch-controls {
       position: fixed;
       left: 50%;
@@ -386,123 +352,104 @@
     #carve-pad {
       position: relative;
       width: min(320px, 84vw);
-      height: 58px;
-      background: rgba(9, 59, 58, 0.88);
-      border: 1.5px solid rgba(240, 185, 81, 0.65);
+      height: 56px;
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
       border-radius: 30px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
-      backdrop-filter: blur(8px);
+      box-shadow: 5px 5px 0 var(--ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 18px;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--tw-linen);
+      color: var(--ink);
     }
     #carve-knob {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--tw-gold), var(--tw-coral));
-      border: 2.5px solid var(--tw-linen);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+      background: var(--break-primary);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
       pointer-events: none;
     }
   </style>
 </head>
 <body>
   <div id="overlay">
-    <div class="poster-frame">
-      <div class="poster-inner">
-        <!-- Vintage travel-poster sunlit morning rays & swell lines -->
-        <div class="poster-rays" aria-hidden="true">
-          <svg viewBox="0 0 680 560" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g stroke="#f0b951" stroke-width="1.1" stroke-opacity="0.32">
-              <line x1="340" y1="0" x2="40" y2="320" />
-              <line x1="340" y1="0" x2="180" y2="380" />
-              <line x1="340" y1="0" x2="340" y2="410" />
-              <line x1="340" y1="0" x2="500" y2="380" />
-              <line x1="340" y1="0" x2="640" y2="320" />
-            </g>
-            <g stroke="#f7efe0" stroke-width="1.2" stroke-opacity="0.24">
-              <path d="M-20 438 C140 410, 280 462, 440 432 C550 412, 620 442, 700 424" />
-              <path d="M-20 468 C140 440, 280 492, 440 462 C550 442, 620 472, 700 454" />
-            </g>
-          </svg>
+    <div class="vinyl-jacket">
+      <div class="cel-banner">
+        <span class="sleeve-edition mono">SIDE A · NO. 05</span>
+        <span class="sleeve-board mono">7'6" VINTAGE MINI MAL</span>
+        <svg viewBox="0 0 650 146" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="0" y="0" width="650" height="146" fill="#f3dca4"/>
+          <polygon points="150,0 265,0 385,146 245,146" fill="#faf1de" opacity="0.42"/>
+          <polygon points="340,0 415,0 535,146 445,146" fill="#faf1de" opacity="0.28"/>
+          <g class="cel-float">
+            <circle cx="325" cy="82" r="52" fill="#1d7366" stroke="#1f1510" stroke-width="2.6"/>
+            <circle cx="325" cy="82" r="34" fill="#f4c14e" stroke="#1f1510" stroke-width="2.2"/>
+            <circle cx="325" cy="82" r="16" fill="#faf1de"/>
+          </g>
+          <path d="M-10 100 C95 74, 205 120, 330 92 C455 66, 555 112, 660 88 L660 156 L-10 156 Z" fill="#2c8a7b" stroke="#1f1510" stroke-width="2.6"/>
+          <path d="M-10 116 C110 96, 225 134, 355 110 C475 88, 575 126, 660 108 L660 156 L-10 156 Z" fill="#3b6e4c" stroke="#1f1510" stroke-width="2.4"/>
+          <path d="M-10 132 C130 118, 260 142, 410 126 C520 114, 595 136, 660 128 L660 156 L-10 156 Z" fill="#1d7366" stroke="#1f1510" stroke-width="2.2"/>
+        </svg>
+      </div>
+
+      <div class="jacket-body">
+        <h1 class="groovy-title">Trade Wind</h1>
+        <div class="surf-vr-stamp mono">
+          <div class="stripes">
+            <i style="background:#1d7366"></i>
+            <i style="background:#f4c14e"></i>
+            <i style="background:#3b6e4c"></i>
+          </div>
+          <span>SURF VR</span>
+          <div class="stripes">
+            <i style="background:#3b6e4c"></i>
+            <i style="background:#f4c14e"></i>
+            <i style="background:#1d7366"></i>
+          </div>
         </div>
 
-        <div class="poster-content">
-          <div class="crest-wrap">
-            <!-- Vintage South Pacific Sunburst & Compass-Rose Crest -->
-            <svg class="crest-svg" viewBox="0 0 290 44" fill="none" aria-hidden="true">
-              <line x1="12" y1="24" x2="108" y2="24" stroke="#f0b951" stroke-width="1.2" stroke-opacity="0.7" />
-              <line x1="182" y1="24" x2="278" y2="24" stroke="#f0b951" stroke-width="1.2" stroke-opacity="0.7" />
-              <!-- Sunburst arc -->
-              <path d="M122 24 A23 23 0 0 1 168 24" fill="rgba(240, 185, 81, 0.25)" stroke="#f0b951" stroke-width="1.4" />
-              <!-- Compass star -->
-              <path d="M145 4 L148.5 19.5 L164 24 L148.5 28.5 L145 42 L141.5 28.5 L126 24 L141.5 19.5 Z" fill="#f0b951" stroke="#093b3a" stroke-width="1" />
-              <circle cx="145" cy="24" r="3.2" fill="#df5b38" />
-              <!-- Stylized palm fronds flanking crest -->
-              <path d="M104 24 C98 15, 88 12, 78 15 M104 24 C95 20, 84 20, 74 25" stroke="#f7efe0" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.78" />
-              <path d="M186 24 C192 15, 202 12, 212 15 M186 24 C195 20, 206 20, 216 25" stroke="#f7efe0" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.78" />
-            </svg>
-            <div class="eyebrow">
-              <span>Garden Island · Golden Morning</span>
-              <span class="dot"></span>
-              <span>7'6" Vintage Mini Mal</span>
-            </div>
+        <p class="tagline">Glide 242 meters of golden-morning Hanalei corduroy on a 7'6" 2+1 Mini Mal, with singing slack-key & pedal steel on the breeze.</p>
+
+        <div id="vr-status" class="vr-status mono">Checking WebXR headset support…</div>
+
+        <div class="actions">
+          <button id="btn-enter-vr" class="primary" disabled>Enter VR →</button>
+          <button id="btn-desktop" class="secondary">Play on Desktop / Tablet</button>
+        </div>
+
+        <div class="audio-pills">
+          <button id="btn-intro-song" class="pill-btn" type="button">Song: ON</button>
+          <button id="btn-intro-sound" class="pill-btn" type="button">Sound: ON</button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="ctrl-col">
+            <h3>Flow & Carve</h3>
+            <p>Tilt arms rail-to-rail to sweep your 7'6" Mini Mal along the 242m bay.</p>
           </div>
-
-          <div class="title-stage">
-            <h1 class="title-tw">TRADE WIND</h1>
-            <div class="poster-rule" aria-hidden="true"></div>
-            <div class="logo-80s">
-              <div class="bars"><i></i><i></i><i></i></div>
-              <span>SURF VR</span>
-              <div class="bars right"><i></i><i></i><i></i></div>
-            </div>
+          <div class="ctrl-col">
+            <h3>Stall & Trim</h3>
+            <p>Left Trigger stalls tail in the pocket. Right Trigger trims for glide.</p>
           </div>
-
-          <p class="tagline">
-            Catch endless golden-morning Hanalei corduroy across a sunlit jade bay on a 7'6" vintage 2+1 Mini Mal, with singing slack-key &amp; pedal steel on the breeze.
-          </p>
-
-          <div id="vr-status" class="vr-status">Checking WebXR headset support…</div>
-
-          <div class="actions">
-            <button id="btn-enter-vr" class="primary" disabled>Enter VR</button>
-            <button id="btn-desktop" class="secondary">Play on Desktop / Tablet</button>
+          <div class="ctrl-col">
+            <h3>Lineup & Menu</h3>
+            <p>A / X resets out back. Left Stick opens Settings (Swell, Direction, Song).</p>
           </div>
+        </div>
 
-          <div class="audio-pills">
-            <button id="btn-intro-song" class="pill-btn" type="button">Song: ON</button>
-            <button id="btn-intro-sound" class="pill-btn" type="button">Sound: ON</button>
-          </div>
-
-          <div class="controls-grid">
-            <div class="ctrl-col">
-              <h3>Flow &amp; Carve</h3>
-              <p>Tilt arms rail-to-rail to glide &amp; sweep your 7'6" Mini Mal along the 242m bay wall.</p>
-            </div>
-            <div class="ctrl-col">
-              <h3>Stall &amp; Trim</h3>
-              <p>Left Trigger stalls tail to wait for the pocket. Right Trigger trims for effortless glide.</p>
-            </div>
-            <div class="ctrl-col">
-              <h3>Lineup &amp; Menu</h3>
-              <p>A / X resets out back. Left Stick opens Settings (Swell, Direction, Song).</p>
-            </div>
-          </div>
-
-          <div class="key-strip">
-            Desktop: <code>A/D</code> carve · <code>S/W</code> stall/trim · <code>1</code> swell · <code>J</code> song · <code>N</code> sound · <code>R</code> reset · <code>M</code> menu
-          </div>
+        <div class="key-strip mono">
+          Desktop: <code>A/D</code> carve · <code>S/W</code> stall/trim · <code>1</code> swell · <code>J</code> song · <code>N</code> sound · <code>R</code> reset · <code>M</code> menu
         </div>
       </div>
     </div>
