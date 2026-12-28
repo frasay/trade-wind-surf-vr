@@ -4,7 +4,7 @@
  * No-ops gracefully when no Measurement ID is configured.
  */
 
-const MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-853DHS2PM2').trim();
+const MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim();
 let initialized = false;
 
 export function initAnalytics() {
